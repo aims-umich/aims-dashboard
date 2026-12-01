@@ -4,22 +4,22 @@ version = "1.0.0"
 description = "Live nuclear-energy sentiment pipeline: collectors, scorer, and read API for the AIMS dashboard"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.115",
+    "fastapi>=0.165.0",
     "uvicorn[standard]>=0.30",
-    "psycopg[binary,pool]>=3.2",
-    "alembic>=1.13",
-    "sqlalchemy>=2.0",
-    "httpx>=0.27",
-    "websockets>=13",
-    "pydantic-settings>=2.4",
+    "psycopg[binary,pool]>=3.3.9",
+    "alembic>=1.20.1",
+    "sqlalchemy>=2.1.9",
+    "httpx>=0.29.0",
+    "websockets>=17.4",
+    "pydantic-settings>=2.16.3",
     "sentry-sdk>=2.10",
 ]
 
 [project.optional-dependencies]
 # The scorer is the only service that needs the model runtime.
 # torch is installed separately from the CPU wheel index (see Dockerfile).
-scorer = ["transformers>=4.44", "torch>=2.2"]
-dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6", "respx>=0.21"]
+scorer = ["transformers>=5.24.1", "torch>=2.15.0"]
+dev = ["pytest>=9.2.0", "pytest-asyncio>=1.5.0", "ruff>=0.17.6", "respx>=0.21"]
 
 [project.scripts]
 sentiment = "sentiment.cli:main"
